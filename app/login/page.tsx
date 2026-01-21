@@ -51,6 +51,9 @@ export default function LoginPage() {
             <div className="flex items-center justify-center min-h-screen px-4 pt-16">
                 <div className="w-full max-w-md">
                     <div className="bg-card rounded-lg border border-border p-8 shadow-sm">
+                        <div className="bg-primary/10 text-primary px-4 py-3 rounded-lg mb-4 text-sm text-center">
+                            First request may take 30-60 seconds as the backend wakes up on Render.
+                        </div>
                         <h1 className="text-2xl font-bold text-foreground text-center mb-6">
                             Login
                         </h1>
