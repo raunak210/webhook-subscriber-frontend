@@ -15,7 +15,7 @@ A modern React/Next.js frontend for managing webhook subscriptions with real-tim
 
 - **Framework**: Next.js 14 (App Router)
 - **Language**: TypeScript
-- **Styling**: Vanilla CSS with CSS Variables (Dark theme)
+- **Styling**: tailwindcss with CSS 
 - **State Management**: React Context API
 
 ## Prerequisites

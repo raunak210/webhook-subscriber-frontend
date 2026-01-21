@@ -1,0 +1,113 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useAuth } from "@/context/AuthContext";
+import Navbar from "@/components/Navbar";
+
+export default function LoginPage() {
+    const router = useRouter();
+    const { login, isAuthenticated, isLoading } = useAuth();
+
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    // Redirect if already logged in
+    if (!isLoading && isAuthenticated) {
+        router.push("/dashboard");
+        return null;
+    }
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setError("");
+        setLoading(true);
+
+        const result = await login(email, password);
+
+        if (result.success) {
+            router.push("/dashboard");
+        } else {
+            setError(result.message);
+        }
+
+        setLoading(false);
+    };
+
+    if (isLoading) {
+        return (
+            <div className="min-h-screen bg-background flex items-center justify-center">
+                <p className="text-muted-foreground">Loading...</p>
+            </div>
+        );
+    }
+
+    return (
+        <div className="min-h-screen bg-background font-sans">
+            <Navbar />
+            <div className="flex items-center justify-center min-h-screen px-4 pt-16">
+                <div className="w-full max-w-md">
+                    <div className="bg-card rounded-lg border border-border p-8 shadow-sm">
+                        <h1 className="text-2xl font-bold text-foreground text-center mb-6">
+                            Login
+                        </h1>
+
+                        {error && (
+                            <div className="bg-destructive/10 text-destructive px-4 py-3 rounded-lg mb-4 text-sm">
+                                {error}
+                            </div>
+                        )}
+
+                        <form onSubmit={handleSubmit} className="space-y-4">
+                            <div>
+                                <label className="block text-sm font-medium text-foreground mb-2">
+                                    Email
+                                </label>
+                                <input
+                                    type="email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    className="w-full px-4 py-3 rounded-lg border border-border bg-input text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                                    placeholder="you@example.com"
+                                    required
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-medium text-foreground mb-2">
+                                    Password
+                                </label>
+                                <input
+                                    type="password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    className="w-full px-4 py-3 rounded-lg border border-border bg-input text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                                    placeholder="••••••••"
+                                    required
+                                />
+                            </div>
+
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="w-full py-3 bg-primary text-primary-foreground font-semibold rounded-lg hover:opacity-90 transition-all disabled:opacity-50"
+                            >
+                                {loading ? "Logging in..." : "Login"}
+                            </button>
+                        </form>
+
+                        <p className="text-center text-muted-foreground mt-6">
+                            Don&apos;t have an account?{" "}
+                            <Link href="/signup" className="text-primary hover:underline">
+                                Sign up
+                            </Link>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
